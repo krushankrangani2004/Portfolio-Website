@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Public School | Global Group</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brand: { orange: '#F97316', blue: '#2563EB', green: '#16A34A' } } } } }
+    </script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Poppins', sans-serif; } </style>
+</head>
+<body class="bg-gray-50" x-data="{ mobileMenuOpen: false }">
+
+    <!-- 🟠 NAVBAR -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3">
+                <!-- Logo -->
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <img src="/assets/images/logo.png" alt="Jay Ambe Group of Schools Logo"
+                            class="h-20 md:h-24 w-auto object-contain">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-700 hover:text-brand-orange font-medium transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-brand-orange font-medium transition">About
+                        Us</a>
+                    <a href="schools.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Schools</a>
+
+                    <!-- Academics Dropdown -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="text-gray-700 hover:text-brand-orange font-medium focus:outline-none transition flex items-center gap-1">
+                            Academics
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open" @click.away="open = false"
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 -translate-y-2"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50 border-t-4 border-brand-green">
+                            <a href="academics/preprimary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🎈
+                                Pre-Primary</a>
+                            <a href="academics/primary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">📚
+                                Primary (Gr 1-5)</a>
+                            <a href="academics/secondary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🔬
+                                Secondary (Gr 6-10)</a>
+                            <a href="academics/highersecondary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🎓
+                                Higher Secondary (Gr 11-12)</a>
+                        </div>
+                    </div>
+
+                    <a href="campus.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Gallery</a>
+                    <a href="contact.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Contact</a>
+                    <a href="admissions.html"
+                        class="bg-gradient-to-r from-brand-orange to-orange-600 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-lg hover:shadow-orange-500/30 transition transform hover:-translate-y-0.5">Apply
+                        Now</a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="text-gray-700 hover:text-brand-orange focus:outline-none transition">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+            x-cloak class="md:hidden bg-white border-t shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <a href="index.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏠
+                    Home</a>
+                <a href="about.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏢
+                    About Us</a>
+                <a href="schools.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏫
+                    Our Schools</a>
+                <a href="academics/primary.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">📚
+                    Academics</a>
+                <a href="campus.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏆
+                    Gallery</a>
+                <a href="contact.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">📞
+                    Contact</a>
+                <a href="admissions.html"
+                    class="block py-3 px-4 mt-2 text-center bg-brand-orange text-white font-semibold rounded-lg hover:bg-orange-600 transition">✨
+                    Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- School Hero -->
+    <header class="relative h-96 mt-20">
+        <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1950&q=80" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+            <h1 class="text-5xl font-bold text-white">Global Public School</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        
+        <!-- Overview -->
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="md:col-span-2">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">About The School</h2>
+                <p class="text-gray-600 mb-4">Global Public School offers a rigorous CBSE curriculum focused on STEM education. Our campus spans 5 acres with modern labs and sports facilities.</p>
+                <p class="text-gray-600">We believe in learning by doing, ensuring every student participates in co-curricular activities.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg h-fit">
+                <h3 class="font-bold text-xl mb-4 text-brand-blue">Quick Facts</h3>
+                <ul class="space-y-2 text-gray-600">
+                    <li>📍 <strong>Location:</strong> North Campus</li>
+                    <li>📚 <strong>Board:</strong> CBSE</li>
+                    <li>👥 <strong>Strength:</strong> 2000 Students</li>
+                    <li>🚌 <strong>Transport:</strong> Available</li>
+                </ul>
+                <a href="../contact.html" class="block mt-6 text-center bg-brand-green text-white py-2 rounded-lg hover:bg-green-700">Contact School</a>
+            </div>
+        </div>
+
+        <!-- Facilities -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Facilities</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow text-center">🔬 Science Labs</div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">💻 Computer Lab</div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">🏀 Sports Complex</div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">🚌 Bus Fleet</div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Campus Gallery</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow hover:opacity-90 transition">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow hover:opacity-90 transition">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow hover:opacity-90 transition">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow hover:opacity-90 transition">
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Location</h2>
+            <div class="w-full h-96 bg-gray-300 rounded-xl overflow-hidden">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.98731968482413!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1622646234567!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 text-center">
+        <p>&copy; 2023 Jay Ambe Group of Schools.</p>
+    </footer>
+</body>
+</html>

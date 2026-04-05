@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life & Achievements | Jay Ambe Group of Schools</title>
+    <meta name="description"
+        content="Explore campus life at Global Group - sports, cultural events, achievements, facilities, and student success stories.">
+
+    <!-- Tailwind CSS (CDN) - Fixed URL -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F97316',
+                            yellow: '#FACC15',
+                            green: '#16A34A',
+                            blue: '#2563EB'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js - Fixed URL -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Google Fonts - Fixed URL -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Gallery Item Hover Effects */
+        .gallery-item {
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        .gallery-image {
+            transition: transform 0.5s ease;
+        }
+
+        /* Filter Button Styles */
+        .filter-btn {
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox-image {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Video Card Hover */
+        .video-card {
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-card:hover .play-button {
+            transform: scale(1.1);
+        }
+
+        .play-button {
+            transition: transform 0.3s ease;
+        }
+
+        /* Achievement Card */
+        .achievement-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(102, 126, 234, 0.4);
+        }
+
+        .achievement-card.green {
+            background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%);
+        }
+
+        .achievement-card.green:hover {
+            box-shadow: 0 25px 50px -12px rgba(22, 163, 74, 0.4);
+        }
+
+        .achievement-card.orange {
+            background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+        }
+
+        .achievement-card.orange:hover {
+            box-shadow: 0 25px 50px -12px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Section Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Masonry Grid */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 260px;
+            /* FIXED HEIGHT */
+            object-fit: cover;
+            /* CROPS IMAGE PERFECTLY */
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800"
+    x-data="{ mobileMenuOpen: false, filter: 'all', lightboxOpen: false, lightboxImage: '', lightboxCaption: '' }">
+
+    <!-- 🌀 Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- 🟠 NAVBAR -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3">
+                <!-- Logo -->
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <img src="/assets/images/logo.png" alt="Jay Ambe Group of Schools Logo"
+                            class="h-20 md:h-24 w-auto object-contain">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-700 hover:text-brand-orange font-medium transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-brand-orange font-medium transition">About
+                        Us</a>
+                    <a href="schools.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Schools</a>
+
+                    <!-- Academics Dropdown -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="text-gray-700 hover:text-brand-orange font-medium focus:outline-none transition flex items-center gap-1">
+                            Academics
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open" @click.away="open = false"
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 -translate-y-2"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50 border-t-4 border-brand-green">
+                            <a href="academics/preprimary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🎈
+                                Pre-Primary</a>
+                            <a href="academics/primary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">📚
+                                Primary (Gr 1-5)</a>
+                            <a href="academics/secondary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🔬
+                                Secondary (Gr 6-10)</a>
+                            <a href="academics/highersecondary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🎓
+                                Higher Secondary (Gr 11-12)</a>
+                        </div>
+                    </div>
+
+                    <a href="campus.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Gallery</a>
+                    <a href="contact.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Contact</a>
+                    <a href="admissions.html"
+                        class="bg-gradient-to-r from-brand-orange to-orange-600 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-lg hover:shadow-orange-500/30 transition transform hover:-translate-y-0.5">Apply
+                        Now</a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="text-gray-700 hover:text-brand-orange focus:outline-none transition">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+            x-cloak class="md:hidden bg-white border-t shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <a href="index.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏠
+                    Home</a>
+                <a href="about.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏢
+                    About Us</a>
+                <a href="schools.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏫
+                    Our Schools</a>
+                <a href="academics/primary.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">📚
+                    Academics</a>
+                <a href="campus.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏆
+                    Gallery</a>
+                <a href="contact.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">📞
+                    Contact</a>
+                <a href="admissions.html"
+                    class="block py-3 px-4 mt-2 text-center bg-brand-orange text-white font-semibold rounded-lg hover:bg-orange-600 transition">✨
+                    Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🖼️ Page Header -->
+    <header class="relative bg-gradient-to-br from-brand-blue via-blue-700 to-brand-orange pt-32 pb-20 overflow-hidden">
+        <!-- Decorative Elements -->
+        <div
+            class="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <span
+                class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white mb-6 border border-white/30 animate-fade-in">
+                🎉 Life Beyond Classroom
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-slide-up">Campus Life &
+                Achievements</h1>
+            <p class="text-lg md:text-xl text-white/90 max-w-3xl mx-auto animate-slide-up"
+                style="animation-delay: 0.1s">
+                Discover the vibrant culture, exciting events, and remarkable achievements that make Global Group
+                special.
+            </p>
+
+            <!-- Breadcrumb -->
+            <nav class="mt-8 flex justify-center items-center gap-2 text-white/80 text-sm animate-slide-up"
+                style="animation-delay: 0.2s">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <span class="text-white font-medium">Campus Life</span>
+            </nav>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#gallery" class="text-white/80 hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- 📊 Quick Stats -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="animate-on-scroll">
+                    <span class="block text-2xl md:text-3xl font-bold text-brand-orange counter"
+                        data-target="150">0</span>
+                    <span class="text-sm text-gray-500">Annual Events</span>
+                </div>
+                <div class="animate-on-scroll">
+                    <span class="block text-2xl md:text-3xl font-bold text-brand-green counter"
+                        data-target="500">0</span>
+                    <span class="text-sm text-gray-500">Trophies Won</span>
+                </div>
+                <div class="animate-on-scroll">
+                    <span class="block text-2xl md:text-3xl font-bold text-brand-blue counter" data-target="50">0</span>
+                    <span class="text-sm text-gray-500">Clubs & Societies</span>
+                </div>
+                <div class="animate-on-scroll">
+                    <span class="block text-2xl md:text-3xl font-bold text-brand-yellow counter"
+                        data-target="1000">0</span>
+                    <span class="text-sm text-gray-500">Student Performers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔍 Filter Section -->
+    <section id="gallery" class="py-12 bg-gray-50" x-data="{filter:'all'}">
+
+        <div class="max-w-7xl mx-auto px-4">
+
+            <!-- Title -->
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Explore Our Moments</h2>
+                <p class="text-gray-600 mt-2">Browse school infrastructure and other activities</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+
+                <button @click="filter='all'"
+                    :class="filter==='all' ? 'bg-brand-orange text-white' : 'bg-white text-gray-600'"
+                    class="px-5 py-2.5 rounded-full text-sm font-medium shadow hover:bg-gray-100 transition">
+                    All
+                </button>
+
+                <button @click="filter='infrastructure'"
+                    :class="filter==='infrastructure' ? 'bg-brand-orange text-white' : 'bg-white text-gray-600'"
+                    class="px-5 py-2.5 rounded-full text-sm font-medium shadow hover:bg-gray-100 transition">
+                    🏫 Infrastructure
+                </button>
+
+                <button @click="filter='other'"
+                    :class="filter==='other' ? 'bg-brand-orange text-white' : 'bg-white text-gray-600'"
+                    class="px-5 py-2.5 rounded-full text-sm font-medium shadow hover:bg-gray-100 transition">
+                    📸 Other
+                </button>
+
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
+
+
+                <!-- INFRASTRUCTURE (9) -->
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus1.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus2.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus3.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus4.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus5.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus6.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus7.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus8.jpg" class="gallery-img">
+                </div>
+
+                <div x-show="filter==='all' || filter==='infrastructure'" class="gallery-card">
+                    <img src="/assets/images/Campus/Campus9.jpg" class="gallery-img">
+                </div>
+
+
+
+                <!-- OTHER (7) -->
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other1.jpg" class="gallery-img-original">
+                    <!-- <h3>Annual Day</h3> -->
+                </div>
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other2.jpg" class="gallery-img-original">
+                    <!-- <h3>Sports Day</h3> -->
+                </div>
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other3.jpg" class="gallery-img-original">
+                    <!-- <h3>Cultural Program</h3> -->
+                </div>
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other4.jpg" class="gallery-img-original">
+                    <!-- <h3>Science Fair</h3> -->
+                </div>
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other5.jpg" class="gallery-img-original">
+                    <!-- <h3>Prize Distribution</h3> -->
+                </div>
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other6.jpg" class="gallery-img-original">
+                    <!-- <h3>Student Activities</h3> -->
+                </div>
+
+                <div x-show="filter==='all' || filter==='other'" class="gallery-card">
+                    <img src="assets/images/Campus/Other7.jpg" class="gallery-img-original">
+                    <!-- <h3>School Celebration</h3> -->
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 🎬 Video Gallery -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span
+                    class="inline-block px-4 py-1.5 bg-brand-blue/10 text-brand-blue rounded-full text-sm font-medium mb-4">Video
+                    Gallery</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Campus in Motion</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Watch highlights from our events, facilities, and
+                    student life</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video 1 -->
+                <div
+                    class="video-card bg-gray-900 rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Campus Tour" class="w-full h-48 object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="play-button w-16 h-16 bg-white/90 rounded-full flex items-center justify-center text-brand-orange shadow-lg group-hover:scale-110 transition">
+                            <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <h3 class="text-white font-semibold">Virtual Campus Tour</h3>
+                        <p class="text-white/80 text-sm">3:45 • Facilities Overview</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div
+                    class="video-card bg-gray-900 rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Cultural Fest" class="w-full h-48 object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="play-button w-16 h-16 bg-white/90 rounded-full flex items-center justify-center text-brand-orange shadow-lg group-hover:scale-110 transition">
+                            <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <h3 class="text-white font-semibold">Cultural Fest Highlights</h3>
+                        <p class="text-white/80 text-sm">5:20 • Performances & Awards</p>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div
+                    class="video-card bg-gray-900 rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Sports Day" class="w-full h-48 object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="play-button w-16 h-16 bg-white/90 rounded-full flex items-center justify-center text-brand-orange shadow-lg group-hover:scale-110 transition">
+                            <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <h3 class="text-white font-semibold">Sports Day 2024</h3>
+                        <p class="text-white/80 text-sm">4:15 • Events & Celebrations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏆 Notable Achievements -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <span
+                    class="inline-block px-4 py-1.5 bg-brand-green/10 text-brand-green rounded-full text-sm font-medium mb-4">Our
+                    Achievements</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Celebrating Excellence</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Recognizing outstanding accomplishments by our students
+                    and institution</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Achievement 1 -->
+                <div class="achievement-card p-6 rounded-2xl text-white animate-on-scroll">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">🥇</div>
+                        <div>
+                            <h3 class="font-bold text-lg">National Science Olympiad</h3>
+                            <p class="text-white/80 text-sm">2024</p>
+                        </div>
+                    </div>
+                    <p class="text-white/90">3 Gold, 5 Silver medals won by our students in the National Youth Science
+                        Competition.</p>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="achievement-card green p-6 rounded-2xl text-white animate-on-scroll">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">🌍</div>
+                        <div>
+                            <h3 class="font-bold text-lg">International School Award</h3>
+                            <p class="text-white/80 text-sm">2023</p>
+                        </div>
+                    </div>
+                    <p class="text-white/90">Recognized for excellence in global citizenship education and international
+                        collaboration.</p>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="achievement-card orange p-6 rounded-2xl text-white animate-on-scroll">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">💻</div>
+                        <div>
+                            <h3 class="font-bold text-lg">EdTech Innovation Prize</h3>
+                            <p class="text-white/80 text-sm">2022</p>
+                        </div>
+                    </div>
+                    <p class="text-white/90">Awarded for pioneering digital learning platforms and AI-powered
+                        personalized education.</p>
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="achievement-card p-6 rounded-2xl text-white animate-on-scroll">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">⚽</div>
+                        <div>
+                            <h3 class="font-bold text-lg">State Sports Championship</h3>
+                            <p class="text-white/80 text-sm">2024</p>
+                        </div>
+                    </div>
+                    <p class="text-white/90">Overall champions in inter-school athletics, football, and swimming
+                        competitions.</p>
+                </div>
+
+                <!-- Achievement 5 -->
+                <div class="achievement-card green p-6 rounded-2xl text-white animate-on-scroll">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">🎭</div>
+                        <div>
+                            <h3 class="font-bold text-lg">National Drama Festival</h3>
+                            <p class="text-white/80 text-sm">2023</p>
+                        </div>
+                    </div>
+                    <p class="text-white/90">Best Production Award for our student-directed play on environmental
+                        conservation.</p>
+                </div>
+
+                <!-- Achievement 6 -->
+                <div class="achievement-card orange p-6 rounded-2xl text-white animate-on-scroll">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">🌱</div>
+                        <div>
+                            <h3 class="font-bold text-lg">Green School Certification</h3>
+                            <p class="text-white/80 text-sm">2022</p>
+                        </div>
+                    </div>
+                    <p class="text-white/90">Certified for environmental sustainability practices and eco-friendly
+                        campus initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎓 Student Testimonials -->
+    <section class="py-20 bg-gradient-to-br from-brand-blue/5 to-brand-orange/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <span
+                    class="inline-block px-4 py-1.5 bg-brand-yellow/20 text-brand-orange rounded-full text-sm font-medium mb-4">Student
+                    Voices</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Life at Global Group</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Hear from our students about their experiences</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg animate-on-scroll">
+                    <div class="flex items-center gap-1 text-brand-yellow mb-4">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"The cultural fest was the highlight of my year! I got to
+                        perform on stage and make memories that will last forever."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Student"
+                            class="w-12 h-12 rounded-full object-cover border-2 border-brand-orange">
+                        <div>
+                            <p class="font-semibold text-gray-800">Ananya Patel</p>
+                            <p class="text-sm text-gray-500">Grade 10 • Dance Club</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg animate-on-scroll">
+                    <div class="flex items-center gap-1 text-brand-yellow mb-4">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Playing for the school football team taught me teamwork and
+                        discipline. The coaches are amazing mentors!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Student"
+                            class="w-12 h-12 rounded-full object-cover border-2 border-brand-blue">
+                        <div>
+                            <p class="font-semibold text-gray-800">Rohan Mehta</p>
+                            <p class="text-sm text-gray-500">Grade 11 • Football Captain</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg animate-on-scroll">
+                    <div class="flex items-center gap-1 text-brand-yellow mb-4">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"The science lab facilities are incredible. I built my first
+                        robot here and won a national competition!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Student"
+                            class="w-12 h-12 rounded-full object-cover border-2 border-brand-green">
+                        <div>
+                            <p class="font-semibold text-gray-800">Priya Singh</p>
+                            <p class="text-sm text-gray-500">Grade 12 • Robotics Club</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🚀 Join Our Community CTA -->
+    <section class="py-20 bg-gradient-to-r from-brand-blue to-brand-orange relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div
+                class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2">
+            </div>
+            <div
+                class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl translate-x-1/2 translate-y-1/2">
+            </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 animate-on-scroll">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Be Part of Our Vibrant Community</h2>
+            <p class="text-white/90 text-lg mb-8 max-w-2xl mx-auto">From sports fields to stage performances, from
+                science labs to art studios—there's a place for every passion at Global Group.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="admissions.html"
+                    class="bg-white text-brand-blue px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition transform hover:-translate-y-1 shadow-lg">Apply
+                    Now</a>
+                <a href="contact.html"
+                    class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition">Schedule
+                    a Visit</a>
+            </div>
+            <p class="text-white/70 text-sm mt-6">📞 Admissions Helpline: <strong>+91 99247 22214</strong></p>
+        </div>
+    </section>
+
+    <!-- 📞 Footer (Enhanced) -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-2xl font-bold mb-4">Global<span class="text-brand-orange">Group</span></h4>
+                    <p class="text-gray-400 mb-6">Empowering the next generation with knowledge, values, and global
+                        citizenship since 1998.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-blue transition"
+                            aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.315 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition"
+                            aria-label="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition"
+                            aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-yellow">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="schools.html" class="hover:text-white transition">Our Schools</a></li>
+                        <li><a href="admissions.html" class="hover:text-white transition">Admissions</a></li>
+                        <li><a href="academics/primary.html" class="hover:text-white transition">Academics</a></li>
+                        <li><a href="campus.html" class="hover:text-white transition">Gallery</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-blue">Our Schools</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="schools/school-1.html" class="hover:text-white transition">Global Public School</a>
+                        </li>
+                        <li><a href="schools/school-2.html" class="hover:text-white transition">Global International</a>
+                        </li>
+                        <li><a href="schools/school-3.html" class="hover:text-white transition">Global Montessori</a>
+                        </li>
+                        <li><a href="schools/school-4.html" class="hover:text-white transition">Global Cambridge</a>
+                        </li>
+                        <li><a href="schools.html"
+                                class="text-brand-orange hover:text-orange-400 transition font-medium">View All Schools
+                                →</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-green">Contact Info</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-orange mt-0.5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span>Sarthana, Surat, Gujarat, India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>+91 99247 22214</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>jayambe.sarthana@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Mon-Sat: 8:00 AM - 4:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    © 2024 Jay Ambe Group of Schools. All rights reserved. |
+                    <br> Website by
+                    <a href="https://atlanciaworldwide.com" target="_blank"
+                        class="text-brand-orange hover:underline font-medium">
+                        Atlancia Worldwide
+                    </a>
+                </p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🔝 Back to Top Button -->
+    <button id="backToTop"
+        class="hidden fixed bottom-6 right-6 bg-brand-orange text-white w-12 h-12 rounded-full shadow-lg items-center justify-center text-xl hover:bg-orange-600 transition z-40"
+        aria-label="Back to top">
+        ↑
+    </button>
+
+    <!-- 🖼️ Lightbox Modal -->
+    <div x-show="lightboxOpen" x-cloak class="lightbox" @click.self="lightboxOpen = false"
+        x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        <div class="relative max-w-5xl w-full">
+            <button @click="lightboxOpen = false"
+                class="absolute -top-12 right-0 text-white hover:text-gray-300 transition" aria-label="Close lightbox">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <img :src="lightboxImage" class="lightbox-image" alt="Gallery image">
+            <p x-text="lightboxCaption" class="text-white text-center mt-4 text-lg"></p>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Page-Specific Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animated Counter for Stats
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.dataset.target);
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.textContent = Math.floor(current).toLocaleString() + '+';
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target.toLocaleString() + '+';
+                            }
+                        };
+                        updateCounter();
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => counterObserver.observe(counter));
+
+            // Keyboard navigation for lightbox
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.querySelector('[x-data]').__x.$data.lightboxOpen = false;
+                }
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener("load", function () {
+            const loader = document.getElementById("loader");
+            loader.style.display = "none";
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secondary School (Grades 6-10) | Jay Ambe Group of Schools</title>
+    <meta name="description"
+        content="Secondary education at Global Group - Grades 6-10 curriculum, subject specialization, career guidance, advanced facilities, and board exam preparation for ages 11-15.">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F97316',
+                            yellow: '#FACC15',
+                            green: '#16A34A',
+                            blue: '#2563EB'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Feature Card Hover */
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Subject Badge Hover */
+        .subject-badge {
+            transition: all 0.2s ease;
+        }
+
+        .subject-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Timeline Styles */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            padding-bottom: 1.5rem;
+            border-left: 2px solid #e5e7eb;
+        }
+
+        .timeline-item:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2563EB;
+            border: 2px solid white;
+        }
+
+        /* Schedule Card */
+        .schedule-card {
+            transition: all 0.2s ease;
+        }
+
+        .schedule-card:hover {
+            border-color: #2563EB;
+            background: #eff6ff;
+        }
+
+        /* Section Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Progress Bar */
+        .skill-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #2563EB, #3B82F6);
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800" x-data="{ mobileMenuOpen: false, activeTab: 'overview', faqOpen: null }">
+
+    <!-- 🌀 Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- 🟠 NAVBAR -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3">
+                <!-- Logo -->
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/index.html" class="flex items-center">
+                        <img src="/assets/images/logo.png" alt="Jay Ambe Group of Schools Logo"
+                            class="h-20 md:h-24 w-auto object-contain">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="/index.html" class="text-gray-700 hover:text-brand-orange font-medium transition">Home</a>
+                    <a href="/about.html" class="text-gray-700 hover:text-brand-orange font-medium transition">About
+                        Us</a>
+                    <a href="/schools.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Schools</a>
+
+                    <!-- Academics Dropdown -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="text-gray-700 hover:text-brand-orange font-medium focus:outline-none transition flex items-center gap-1">
+                            Academics
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open" @click.away="open = false"
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 -translate-y-2"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50 border-t-4 border-brand-green">
+                            <a href="/academics/preprimary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🎈
+                                Pre-Primary</a>
+                            <a href="/academics/primary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">📚
+                                Primary (Gr 1-5)</a>
+                            <a href="/academics/secondary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🔬
+                                Secondary (Gr 6-10)</a>
+                            <a href="/academics/highersecondary.html"
+                                class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-brand-orange transition">🎓
+                                Higher Secondary (Gr 11-12)</a>
+                        </div>
+                    </div>
+
+                    <a href="/campus.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Gallery</a>
+                    <a href="/contact.html"
+                        class="text-gray-700 hover:text-brand-orange font-medium transition">Contact</a>
+                    <a href="/admissions.html"
+                        class="bg-gradient-to-r from-brand-orange to-orange-600 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-lg hover:shadow-orange-500/30 transition transform hover:-translate-y-0.5">Apply
+                        Now</a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="text-gray-700 hover:text-brand-orange focus:outline-none transition">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+            x-cloak class="md:hidden bg-white border-t shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <a href="/index.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏠
+                    Home</a>
+                <a href="/about.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏢
+                    About Us</a>
+                <a href="/schools.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏫
+                    Our Schools</a>
+                <a href="/academics/primary.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">📚
+                    Academics</a>
+                <a href="/campus.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">🏆
+                    Gallery</a>
+                <a href="/contact.html"
+                    class="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition">📞
+                    Contact</a>
+                <a href="/admissions.html"
+                    class="block py-3 px-4 mt-2 text-center bg-brand-orange text-white font-semibold rounded-lg hover:bg-orange-600 transition">✨
+                    Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🖼️ Page Header -->
+    <header class="relative bg-gradient-to-br from-brand-blue via-blue-700 to-brand-orange pt-32 pb-20 overflow-hidden">
+        <!-- Decorative Elements -->
+        <div
+            class="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <span
+                class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white mb-6 border border-white/30 animate-fade-in">
+                🔬 Grades 6-10 • Ages 11-15
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-slide-up">Secondary School
+            </h1>
+            <p class="text-lg md:text-xl text-white/90 max-w-3xl mx-auto animate-slide-up"
+                style="animation-delay: 0.1s">
+                Building academic excellence, critical thinking, and leadership skills for future success.
+            </p>
+
+            <!-- Breadcrumb -->
+            <nav class="mt-8 flex justify-center items-center gap-2 text-white/80 text-sm animate-slide-up"
+                style="animation-delay: 0.2s">
+                <a href="../index.html" class="hover:text-white transition">Home</a>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <a href="../schools.html" class="hover:text-white transition">Academics</a>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <span class="text-white font-medium">Secondary School</span>
+            </nav>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#overview" class="text-white/80 hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- 📊 Quick Stats -->
+    <section class="py-8 bg-white shadow-sm -mt-10 relative z-10 max-w-6xl mx-auto rounded-2xl mx-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center p-6">
+            <div class="animate-on-scroll">
+                <span class="block text-2xl md:text-3xl font-bold text-brand-blue">5</span>
+                <span class="text-sm text-gray-500">Years Program</span>
+            </div>
+            <div class="animate-on-scroll">
+                <span class="block text-2xl md:text-3xl font-bold text-brand-orange">18:1</span>
+                <span class="text-sm text-gray-500">Student-Teacher Ratio</span>
+            </div>
+            <div class="animate-on-scroll">
+                <span class="block text-2xl md:text-3xl font-bold text-brand-green">12+</span>
+                <span class="text-sm text-gray-500">Subject Options</span>
+            </div>
+            <div class="animate-on-scroll">
+                <span class="block text-2xl md:text-3xl font-bold text-brand-yellow">95%+</span>
+                <span class="text-sm text-gray-500">Board Exam Success</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📋 Tab Navigation -->
+    <section id="overview" class="py-12 bg-gray-50 sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-2 md:gap-4">
+                <button @click="activeTab = 'overview'"
+                    :class="activeTab === 'overview' ? 'bg-brand-blue text-white' : 'bg-white text-gray-600 hover:bg-gray-100'"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition shadow">📖 Overview</button>
+                <button @click="activeTab = 'curriculum'"
+                    :class="activeTab === 'curriculum' ? 'bg-brand-blue text-white' : 'bg-white text-gray-600 hover:bg-gray-100'"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition shadow">📚 Curriculum</button>
+                <button @click="activeTab = 'methodology'"
+                    :class="activeTab === 'methodology' ? 'bg-brand-blue text-white' : 'bg-white text-gray-600 hover:bg-gray-100'"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition shadow">🎯 Methodology</button>
+                <button @click="activeTab = 'facilities'"
+                    :class="activeTab === 'facilities' ? 'bg-brand-blue text-white' : 'bg-white text-gray-600 hover:bg-gray-100'"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition shadow">🏫 Facilities</button>
+                <button @click="activeTab = 'assessment'"
+                    :class="activeTab === 'assessment' ? 'bg-brand-blue text-white' : 'bg-white text-gray-600 hover:bg-gray-100'"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition shadow">📊 Assessment</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- 📖 Overview Tab -->
+        <div x-show="activeTab === 'overview'" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+            <!-- Hero Content -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16 animate-on-scroll">
+                <div>
+                    <span
+                        class="inline-block px-4 py-1.5 bg-brand-blue/10 text-brand-blue rounded-full text-sm font-medium mb-4">Our
+                        Philosophy</span>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Empowering Young Adolescents for Academic &
+                        Personal Excellence</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Our Secondary School program (Grades 6-10) is designed for students ages 11-15, a critical
+                        period of intellectual growth, identity formation, and skill development. We provide a rigorous
+                        yet supportive environment that balances academic challenge with holistic development.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Through subject specialization, critical thinking development, leadership opportunities, and
+                        character building, we prepare students not only for board examinations but for confident
+                        transition to higher secondary education and beyond.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="../admissions.html"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-brand-blue text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Enroll Now
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="#schedule"
+                            class="inline-flex items-center gap-2 px-6 py-3 border-2 border-brand-orange text-brand-orange rounded-lg font-semibold hover:bg-brand-orange hover:text-white transition">
+                            View Daily Schedule
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Secondary Classroom" class="rounded-2xl shadow-2xl w-full object-cover">
+                    <div
+                        class="absolute -bottom-6 -right-6 bg-white p-4 rounded-xl shadow-lg max-w-xs animate-on-scroll">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 bg-brand-blue/10 rounded-full flex items-center justify-center text-brand-blue text-xl">
+                                🌟</div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Critical Thinking Focus</p>
+                                <p class="text-sm text-gray-500">Developing analytical minds for future success</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <section class="mb-16 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Key Learning Outcomes</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="feature-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <div
+                            class="w-12 h-12 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-4 text-brand-blue text-xl">
+                            🧠</div>
+                        <h4 class="font-bold text-gray-800 mb-2">Critical Analysis</h4>
+                        <p class="text-sm text-gray-600">Advanced reasoning, evidence evaluation, argument construction,
+                            and problem-solving across disciplines.</p>
+                    </div>
+                    <div class="feature-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <div
+                            class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center mb-4 text-brand-orange text-xl">
+                            🔬</div>
+                        <h4 class="font-bold text-gray-800 mb-2">Scientific Inquiry</h4>
+                        <p class="text-sm text-gray-600">Hypothesis testing, experimental design, data analysis, and
+                            understanding scientific methodology.</p>
+                    </div>
+                    <div class="feature-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <div
+                            class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center mb-4 text-brand-green text-xl">
+                            🗣️</div>
+                        <h4 class="font-bold text-gray-800 mb-2">Communication Mastery</h4>
+                        <p class="text-sm text-gray-600">Advanced writing, public speaking, digital presentation, and
+                            persuasive communication skills.</p>
+                    </div>
+                    <div class="feature-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <div
+                            class="w-12 h-12 bg-brand-yellow/20 rounded-xl flex items-center justify-center mb-4 text-brand-orange text-xl">
+                            🤝</div>
+                        <h4 class="font-bold text-gray-800 mb-2">Leadership & Ethics</h4>
+                        <p class="text-sm text-gray-600">Team leadership, ethical decision-making, social
+                            responsibility, and emotional intelligence.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Development Progress -->
+            <section class="bg-white rounded-2xl p-8 shadow-lg mb-16 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Competencies We Develop</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Analytical Thinking</span>
+                            <span class="text-sm text-gray-500">Grade 10 Level</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Research Skills</span>
+                            <span class="text-sm text-gray-500">Grade 10 Level</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Digital Literacy</span>
+                            <span class="text-sm text-gray-500">Grade 10 Level</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Collaborative Problem-Solving</span>
+                            <span class="text-sm text-gray-500">Grade 10 Level</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Self-Directed Learning</span>
+                            <span class="text-sm text-gray-500">Grade 10 Level</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 87%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 📚 Curriculum Tab -->
+        <div x-show="activeTab === 'curriculum'" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" style="display: none;">
+            <div class="grid lg:grid-cols-2 gap-12 mb-16 animate-on-scroll">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Curriculum Framework</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Our secondary curriculum follows a spiral progression with increasing depth and specialization.
+                        Aligned with CBSE/ICSE standards while incorporating global best practices, we prepare students
+                        for board examinations and future academic success.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-brand-blue/10 rounded-lg flex items-center justify-center text-brand-blue flex-shrink-0">
+                                ✓</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Core Academic Subjects</p>
+                                <p class="text-sm text-gray-500">English, Mathematics, Science
+                                    (Physics/Chemistry/Biology), Social Science, Hindi/Second Language</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-brand-orange/10 rounded-lg flex items-center justify-center text-brand-orange flex-shrink-0">
+                                ✓</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Elective Options (Grades 9-10)</p>
+                                <p class="text-sm text-gray-500">Computer Science, Economics, Artificial Intelligence,
+                                    Environmental Science, Additional Languages</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-brand-green/10 rounded-lg flex items-center justify-center text-brand-green flex-shrink-0">
+                                ✓</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Skill Development</p>
+                                <p class="text-sm text-gray-500">Critical thinking, research methodology, digital
+                                    literacy, public speaking, project management</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-brand-yellow/20 rounded-lg flex items-center justify-center text-brand-orange flex-shrink-0">
+                                ✓</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Values & Life Skills</p>
+                                <p class="text-sm text-gray-500">Ethics, environmental stewardship, mental wellness,
+                                    financial literacy, career awareness</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-brand-blue font-medium hover:text-blue-700 transition">
+                        Download Secondary Curriculum Guide (PDF)
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                    </a>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Secondary Learning" class="rounded-2xl shadow-2xl w-full object-cover h-96">
+                </div>
+            </div>
+
+            <!-- Subject Badges -->
+            <section class="mb-16 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Subjects & Electives</h3>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span
+                        class="subject-badge px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-full text-sm font-medium">🔤
+                        English Language & Literature</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-brand-orange/10 text-brand-orange rounded-full text-sm font-medium">🔢
+                        Mathematics</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-brand-green/10 text-brand-green rounded-full text-sm font-medium">⚛️
+                        Physics</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-brand-green/10 text-brand-green rounded-full text-sm font-medium">🧪
+                        Chemistry</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-brand-green/10 text-brand-green rounded-full text-sm font-medium">🧬
+                        Biology</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">🌍
+                        Social Science</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-brand-yellow/20 text-brand-orange rounded-full text-sm font-medium">🗣️
+                        Hindi/Second Language</span>
+                    <span class="subject-badge px-4 py-2 bg-cyan-100 text-cyan-700 rounded-full text-sm font-medium">💻
+                        Computer Science</span>
+                    <span class="subject-badge px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">📊
+                        Economics (Opt)</span>
+                    <span
+                        class="subject-badge px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">🤖
+                        AI Fundamentals (Opt)</span>
+                </div>
+            </section>
+
+            <!-- Grade-wise Progression Timeline -->
+            <section class="bg-white rounded-2xl p-8 shadow-lg animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Learning Progression by Grade</h3>
+                <div class="space-y-6">
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-gray-800 mb-2">Grades 6-7: Foundation & Exploration</h4>
+                        <p class="text-gray-600 text-sm">Broad subject exposure, study skills development, introduction
+                            to scientific method, and building academic confidence.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-gray-800 mb-2">Grade 8: Skill Consolidation</h4>
+                        <p class="text-gray-600 text-sm">Advanced concepts in core subjects, research projects, critical
+                            thinking exercises, and beginning elective exploration.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-gray-800 mb-2">Grade 9: Specialization Beginnings</h4>
+                        <p class="text-gray-600 text-sm">Elective subject selection, board exam pattern introduction,
+                            advanced problem-solving, and career awareness sessions.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-gray-800 mb-2">Grade 10: Board Exam Preparation</h4>
+                        <p class="text-gray-600 text-sm">Comprehensive revision, mock examinations, time management
+                            strategies, stress management, and transition planning to Higher Secondary.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 🎯 Methodology Tab -->
+        <div x-show="activeTab === 'methodology'" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" style="display: none;">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Teaching Approach</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">We blend rigorous academics with innovative pedagogy to
+                    develop critical thinkers, effective communicators, and ethical leaders.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 animate-on-scroll">
+                    <div
+                        class="w-16 h-16 bg-brand-blue/20 rounded-2xl flex items-center justify-center mb-6 text-brand-blue text-2xl">
+                        🔍</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Inquiry-Based Learning</h3>
+                    <p class="text-gray-600 mb-4">Students explore real-world questions through research, experiments,
+                        and collaborative investigation, developing deep conceptual understanding.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Project-based assignments</li>
+                        <li>• Socratic seminars & debates</li>
+                        <li>• Independent research projects</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 animate-on-scroll">
+                    <div
+                        class="w-16 h-16 bg-brand-orange/10 rounded-2xl flex items-center justify-center mb-6 text-brand-orange text-2xl">
+                        💡</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Differentiated Instruction</h3>
+                    <p class="text-gray-600 mb-4">Personalized learning pathways accommodate diverse abilities,
+                        interests, and learning styles while maintaining high expectations for all.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Flexible grouping strategies</li>
+                        <li>• Tiered assignments & assessments</li>
+                        <li>• Individual learning plans</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 animate-on-scroll">
+                    <div
+                        class="w-16 h-16 bg-brand-green/20 rounded-2xl flex items-center justify-center mb-6 text-brand-green text-2xl">
+                        🤝</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Collaborative Learning</h3>
+                    <p class="text-gray-600 mb-4">Peer interaction, group projects, and team challenges build
+                        communication, leadership, and interpersonal skills essential for future success.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Cooperative learning structures</li>
+                        <li>• Peer teaching & feedback</li>
+                        <li>• Cross-grade mentoring programs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sample Daily Schedule -->
+            <section id="schedule" class="bg-white rounded-2xl p-8 shadow-lg mb-16 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Sample Daily Schedule (Grade 8)</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">8:00 - 8:30 AM</span>
+                            <span
+                                class="text-xs px-2 py-1 bg-brand-blue/10 text-brand-blue rounded-full">Assembly</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Morning prayer, announcements, thought of the day, and
+                            motivational talk</p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">8:30 - 9:20 AM</span>
+                            <span class="text-xs px-2 py-1 bg-brand-blue/10 text-brand-blue rounded-full">Period
+                                1</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Mathematics - Algebra concepts with interactive problem-solving
+                        </p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">9:20 - 10:10 AM</span>
+                            <span class="text-xs px-2 py-1 bg-brand-blue/10 text-brand-blue rounded-full">Period
+                                2</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Science - Physics concepts with demonstration and lab activity
+                        </p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">10:10 - 10:30 AM</span>
+                            <span
+                                class="text-xs px-2 py-1 bg-brand-yellow/20 text-brand-orange rounded-full">Break</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Healthy snack and social time</p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">10:30 - 11:20 AM</span>
+                            <span class="text-xs px-2 py-1 bg-brand-blue/10 text-brand-blue rounded-full">Period
+                                3</span>
+                        </div>
+                        <p class="text-sm text-gray-600">English Language - Literary analysis and creative writing
+                            workshop</p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">11:20 AM - 12:10 PM</span>
+                            <span class="text-xs px-2 py-1 bg-brand-blue/10 text-brand-blue rounded-full">Period
+                                4</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Social Science - History/Geography with map work and discussion
+                        </p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">12:10 - 1:00 PM</span>
+                            <span
+                                class="text-xs px-2 py-1 bg-brand-yellow/20 text-brand-orange rounded-full">Lunch</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Nutritious meal and peer interaction</p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">1:00 - 1:50 PM</span>
+                            <span class="text-xs px-2 py-1 bg-purple-100 text-purple-700 rounded-full">Period 5</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Elective: Computer Science / Economics / AI Fundamentals</p>
+                    </div>
+                    <div class="schedule-card p-4 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-gray-800">1:50 - 2:40 PM</span>
+                            <span class="text-xs px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full">Period 6</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Physical Education / Art / Music (rotating schedule)</p>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center">* Schedule varies by grade and term. Additional
+                    periods for remedial support and enrichment available.</p>
+            </section>
+
+            <!-- Faculty Highlights -->
+            <section class="animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Our Secondary School Faculty</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Teacher"
+                            class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-brand-blue/20">
+                        <h4 class="font-bold text-gray-800">Mr. Arjun Mehta</h4>
+                        <p class="text-sm text-brand-orange mb-2">Mathematics & Science Coordinator</p>
+                        <p class="text-xs text-gray-500">M.Sc, B.Ed, 15+ years experience, CBSE examiner</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Teacher"
+                            class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-brand-orange/20">
+                        <h4 class="font-bold text-gray-800">Ms. Kavita Singh</h4>
+                        <p class="text-sm text-brand-orange mb-2">English & Humanities Lead</p>
+                        <p class="text-xs text-gray-500">MA English, NET qualified, Specialist in critical literacy</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Teacher"
+                            class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-brand-green/20">
+                        <h4 class="font-bold text-gray-800">Dr. Priya Reddy</h4>
+                        <p class="text-sm text-brand-orange mb-2">STEM & Innovation Head</p>
+                        <p class="text-xs text-gray-500">PhD in Education, Certified in project-based learning
+                            methodologies</p>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-6">All secondary teachers hold postgraduate
+                    qualifications in their subject areas and receive ongoing training in adolescent psychology, exam
+                    preparation strategies, and innovative teaching methods.</p>
+            </section>
+        </div>
+
+        <!-- 🏫 Facilities Tab -->
+        <div x-show="activeTab === 'facilities'" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" style="display: none;">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Secondary School Facilities</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">Advanced, subject-specific spaces designed to support
+                    rigorous academics, scientific inquiry, and creative exploration.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Science Lab" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div
+                            class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center mb-4 text-brand-green text-xl">
+                            🔬</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Advanced Science Labs</h3>
+                        <p class="text-sm text-gray-600">Fully equipped Physics, Chemistry, and Biology labs with modern
+                            apparatus for hands-on experimentation and board exam preparation.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Computer Lab" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div
+                            class="w-12 h-12 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-4 text-brand-blue text-xl">
+                            💻</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Digital Learning Labs</h3>
+                        <p class="text-sm text-gray-600">High-spec computers, coding software, AI tools, and digital
+                            research resources for technology-integrated learning.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Library" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div
+                            class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center mb-4 text-brand-orange text-xl">
+                            📚</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Secondary Library</h3>
+                        <p class="text-sm text-gray-600">Extensive collection of reference books, journals, digital
+                            resources, and quiet study zones for research and exam preparation.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Language Lab" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div
+                            class="w-12 h-12 bg-brand-yellow/20 rounded-xl flex items-center justify-center mb-4 text-brand-orange text-xl">
+                            🗣️</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Language & Communication Lab</h3>
+                        <p class="text-sm text-gray-600">Audio-visual tools, presentation practice spaces, and debate
+                            forums to develop advanced communication skills.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Sports Complex" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div
+                            class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center mb-4 text-brand-green text-xl">
+                            ⚽</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Sports & Wellness Complex</h3>
+                        <p class="text-sm text-gray-600">Multi-sport fields, indoor gym, yoga studio, and counseling
+                            services supporting physical and mental well-being.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card bg-white rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Innovation Hub" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div
+                            class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4 text-purple-600 text-xl">
+                            🚀</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Innovation & Project Hub</h3>
+                        <p class="text-sm text-gray-600">Dedicated space for group projects, robotics, science fairs,
+                            and entrepreneurial initiatives with mentor support.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Support Features -->
+            <section class="bg-white rounded-2xl p-8 shadow-lg animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Academic Support Systems</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-brand-blue/10 rounded-lg flex items-center justify-center text-brand-blue flex-shrink-0">
+                            📝</div>
+                        <div>
+                            <p class="font-medium text-gray-800">Remedial & Enrichment Classes</p>
+                            <p class="text-sm text-gray-500">Personalized support for struggling learners and advanced
+                                challenges for high achievers.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-brand-orange/10 rounded-lg flex items-center justify-center text-brand-orange flex-shrink-0">
+                            🎯</div>
+                        <div>
+                            <p class="font-medium text-gray-800">Board Exam Preparation</p>
+                            <p class="text-sm text-gray-500">Structured revision schedules, mock tests, time management
+                                workshops, and stress counseling.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-brand-green/10 rounded-lg flex items-center justify-center text-brand-green flex-shrink-0">
+                            👥</div>
+                        <div>
+                            <p class="font-medium text-gray-800">Peer Learning Groups</p>
+                            <p class="text-sm text-gray-500">Collaborative study sessions, subject clubs, and
+                                student-led teaching opportunities.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-brand-yellow/20 rounded-lg flex items-center justify-center text-brand-orange flex-shrink-0">
+                            🧭</div>
+                        <div>
+                            <p class="font-medium text-gray-800">Career Guidance</p>
+                            <p class="text-sm text-gray-500">Aptitude assessments, stream selection counseling, and
+                                exposure to diverse career pathways.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 📊 Assessment Tab -->
+        <div x-show="activeTab === 'assessment'" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" style="display: none;">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Assessment & Progress Tracking</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">A balanced evaluation system that prepares students for board
+                    examinations while nurturing holistic development.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div class="animate-on-scroll">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Assessment Framework</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        We follow the Continuous Comprehensive Evaluation (CCE) pattern aligned with CBSE/ICSE
+                        guidelines, combining formative and summative assessments to track academic progress, skill
+                        development, and personal growth.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">📝 Formative Assessments (40%)</h4>
+                            <p class="text-sm text-gray-600">Class tests, projects, presentations, lab work, and
+                                participation that provide ongoing feedback and guide instruction.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">🎯 Summative Assessments (60%)</h4>
+                            <p class="text-sm text-gray-600">Term-end examinations following board pattern, with
+                                emphasis on application, analysis, and critical thinking.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">🌟 Holistic Progress Reports</h4>
+                            <p class="text-sm text-gray-600">Comprehensive reports covering academics, co-scholastic
+                                areas, life skills, and personalized growth recommendations.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-2">👨‍👩‍👧 Parent-Teacher Collaboration</h4>
+                            <p class="text-sm text-gray-600">Regular PTMs, digital progress portals, and collaborative
+                                goal-setting to support learning at home and school.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Assessment" class="rounded-2xl shadow-2xl w-full object-cover h-96">
+                </div>
+            </div>
+
+            <!-- Progress Report Sample -->
+            <section class="bg-white rounded-2xl p-8 shadow-lg mb-16 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Sample Progress Report Highlights</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-3">Academic Performance</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Mathematics</span>
+                                <span class="text-sm font-medium text-brand-green">A1 (90-100%)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Science</span>
+                                <span class="text-sm font-medium text-brand-blue">A2 (80-89%)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">English</span>
+                                <span class="text-sm font-medium text-brand-green">A1 (90-100%)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Social Science</span>
+                                <span class="text-sm font-medium text-brand-yellow">B1 (70-79%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-3">Co-Scholastic Areas</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Critical Thinking</span>
+                                <span class="text-sm font-medium text-brand-green">Excellent</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Communication Skills</span>
+                                <span class="text-sm font-medium text-brand-blue">Proficient</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Leadership & Initiative</span>
+                                <span class="text-sm font-medium text-brand-green">Excellent</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Digital Literacy</span>
+                                <span class="text-sm font-medium text-brand-green">Excellent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center">* Actual reports include detailed subject-wise
+                    feedback, work samples, and personalized next-step strategies.</p>
+            </section>
+
+            <!-- Board Exam Preparation -->
+            <section
+                class="bg-gradient-to-br from-brand-blue/5 to-brand-orange/5 rounded-2xl p-8 shadow-lg animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Grade 10 Board Exam Preparation</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl text-center">
+                        <div
+                            class="w-12 h-12 bg-brand-blue/10 rounded-xl flex items-center justify-center mx-auto mb-4 text-brand-blue text-xl">
+                            📚</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Structured Revision</h4>
+                        <p class="text-sm text-gray-600">Chapter-wise revision schedules, concept maps, and formula
+                            sheets for efficient preparation.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl text-center">
+                        <div
+                            class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center mx-auto mb-4 text-brand-orange text-xl">
+                            📝</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Mock Examinations</h4>
+                        <p class="text-sm text-gray-600">Full-syllabus tests under exam conditions with detailed
+                            analysis and improvement strategies.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl text-center">
+                        <div
+                            class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center mx-auto mb-4 text-brand-green text-xl">
+                            🧘</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Wellness Support</h4>
+                        <p class="text-sm text-gray-600">Stress management workshops, time management training, and
+                            counseling for exam confidence.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 🎨 Extracurricular & Leadership -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span
+                    class="inline-block px-4 py-1.5 bg-brand-blue/10 text-brand-blue rounded-full text-sm font-medium mb-4">Beyond
+                    Academics</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Leadership & Co-Curricular Development</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Building well-rounded individuals through diverse
+                    opportunities for growth, expression, and service.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="feature-card bg-gray-50 p-6 rounded-2xl text-center animate-on-scroll">
+                    <div
+                        class="w-14 h-14 bg-brand-blue/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl">
+                        🏆</div>
+                    <h3 class="font-bold text-gray-800 mb-2">Competitions & Olympiads</h3>
+                    <p class="text-sm text-gray-600">Math, Science, English, and Social Science Olympiads, debate
+                        contests, and inter-school competitions.</p>
+                </div>
+                <div class="feature-card bg-gray-50 p-6 rounded-2xl text-center animate-on-scroll">
+                    <div
+                        class="w-14 h-14 bg-brand-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-orange text-2xl">
+                        🎭</div>
+                    <h3 class="font-bold text-gray-800 mb-2">Performing Arts</h3>
+                    <p class="text-sm text-gray-600">School band, drama club, dance teams, and annual cultural festivals
+                        showcasing student talent.</p>
+                </div>
+                <div class="feature-card bg-gray-50 p-6 rounded-2xl text-center animate-on-scroll">
+                    <div
+                        class="w-14 h-14 bg-brand-green/10 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-green text-2xl">
+                        🤖</div>
+                    <h3 class="font-bold text-gray-800 mb-2">STEM & Innovation</h3>
+                    <p class="text-sm text-gray-600">Robotics club, coding workshops, science fairs, and
+                        entrepreneurship challenges.</p>
+                </div>
+                <div class="feature-card bg-gray-50 p-6 rounded-2xl text-center animate-on-scroll">
+                    <div
+                        class="w-14 h-14 bg-brand-yellow/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brand-orange text-2xl">
+                        🌍</div>
+                    <h3 class="font-bold text-gray-800 mb-2">Community Service</h3>
+                    <p class="text-sm text-gray-600">Eco-club initiatives, social outreach programs, and leadership
+                        roles in student council.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10 animate-on-scroll">
+                <a href="../campus.html"
+                    class="inline-flex items-center gap-2 text-brand-blue font-medium hover:text-brand-orange transition">
+                    Explore All Activities →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ❓ FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span
+                    class="inline-block px-4 py-1.5 bg-brand-orange/10 text-brand-orange rounded-full text-sm font-medium mb-4">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Secondary School Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="border rounded-xl overflow-hidden animate-on-scroll">
+                    <button @click="faqOpen = faqOpen === 1 ? null : 1"
+                        class="w-full flex justify-between items-center p-5 bg-white hover:bg-gray-50 focus:outline-none transition">
+                        <span class="font-medium text-gray-800 text-left">What board affiliation does the school
+                            follow?</span>
+                        <span x-text="faqOpen === 1 ? '−' : '+'"
+                            class="text-xl text-brand-blue font-bold transition"></span>
+                    </button>
+                    <div x-show="faqOpen === 1" x-collapse x-cloak class="px-5 pb-5 bg-gray-50">
+                        <p class="text-gray-600">We are affiliated with CBSE (Central Board of Secondary Education) and
+                            follow the prescribed curriculum and examination pattern. We also offer ICSE preparation
+                            support for interested families.</p>
+                    </div>
+                </div>
+
+                <div class="border rounded-xl overflow-hidden animate-on-scroll">
+                    <button @click="faqOpen = faqOpen === 2 ? null : 2"
+                        class="w-full flex justify-between items-center p-5 bg-white hover:bg-gray-50 focus:outline-none transition">
+                        <span class="font-medium text-gray-800 text-left">How do you support students during board exam
+                            preparation?</span>
+                        <span x-text="faqOpen === 2 ? '−' : '+'"
+                            class="text-xl text-brand-blue font-bold transition"></span>
+                    </button>
+                    <div x-show="faqOpen === 2" x-collapse x-cloak class="px-5 pb-5 bg-gray-50">
+                        <p class="text-gray-600">Grade 10 students receive structured revision schedules, weekly mock
+                            tests with detailed feedback, doubt-clearing sessions, time management workshops, and
+                            counseling for stress management. Parents receive regular progress updates.</p>
+                    </div>
+                </div>
+
+                <div class="border rounded-xl overflow-hidden animate-on-scroll">
+                    <button @click="faqOpen = faqOpen === 3 ? null : 3"
+                        class="w-full flex justify-between items-center p-5 bg-white hover:bg-gray-50 focus:outline-none transition">
+                        <span class="font-medium text-gray-800 text-left">Can students change elective subjects after
+                            Grade 9?</span>
+                        <span x-text="faqOpen === 3 ? '−' : '+'"
+                            class="text-xl text-brand-blue font-bold transition"></span>
+                    </button>
+                    <div x-show="faqOpen === 3" x-collapse x-cloak class="px-5 pb-5 bg-gray-50">
+                        <p class="text-gray-600">Elective selection in Grade 9 is carefully guided through aptitude
+                            assessments and counseling. Changes may be considered in exceptional cases with academic
+                            counseling, subject availability, and schedule compatibility.</p>
+                    </div>
+                </div>
+
+                <div class="border rounded-xl overflow-hidden animate-on-scroll">
+                    <button @click="faqOpen = faqOpen === 4 ? null : 4"
+                        class="w-full flex justify-between items-center p-5 bg-white hover:bg-gray-50 focus:outline-none transition">
+                        <span class="font-medium text-gray-800 text-left">How do you prepare students for Higher
+                            Secondary transition?</span>
+                        <span x-text="faqOpen === 4 ? '−' : '+'"
+                            class="text-xl text-brand-blue font-bold transition"></span>
+                    </button>
+                    <div x-show="faqOpen === 4" x-collapse x-cloak class="px-5 pb-5 bg-gray-50">
+                        <p class="text-gray-600">Grade 10 includes stream awareness sessions, interactions with Higher
+                            Secondary faculty, exposure to advanced concepts, and guidance on subject selection for
+                            Grades 11-12 to ensure a confident, informed transition.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-600 mt-8">
+                More questions? <a href="../contact.html" class="text-brand-orange font-medium hover:underline">Contact
+                    our admissions team</a> for personalized guidance.
+            </p>
+        </div>
+    </section>
+
+    <!-- 🚀 CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-brand-blue to-brand-orange relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div
+                class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2">
+            </div>
+            <div
+                class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl translate-x-1/2 translate-y-1/2">
+            </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 animate-on-scroll">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Empower Your Adolescent's Academic
+                Journey?</h2>
+            <p class="text-white/90 text-lg mb-8 max-w-2xl mx-auto">Schedule a campus tour, meet our subject experts,
+                and discover how Global Group can prepare your child for academic excellence and future success.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="../admissions.html"
+                    class="bg-white text-brand-blue px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition transform hover:-translate-y-1 shadow-lg">Apply
+                    for Grades 6-10</a>
+                <a href="../contact.html"
+                    class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition">Schedule
+                    a Visit</a>
+            </div>
+            <p class="text-white/70 text-sm mt-6">📞 Admissions: <strong>+91 99247 22214</strong> • ✉️
+                jayambe.sarthana@gmail.com</p>
+        </div>
+    </section>
+
+    <!-- 📞 Footer (Enhanced) -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-2xl font-bold mb-4">Global<span class="text-brand-orange">Group</span></h4>
+                    <p class="text-gray-400 mb-6">Empowering the next generation with knowledge, values, and global
+                        citizenship since 1998.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-blue transition"
+                            aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.315 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition"
+                            aria-label="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition"
+                            aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-yellow">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="../about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="../schools.html" class="hover:text-white transition">Our Schools</a></li>
+                        <li><a href="../admissions.html" class="hover:text-white transition">Admissions</a></li>
+                        <li><a href="secondary.html" class="hover:text-white transition">Secondary School</a></li>
+                        <li><a href="../campus.html" class="hover:text-white transition">Gallery</a></li>
+                        <li><a href="../contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-blue">Academic Programs</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="preprimary.html" class="hover:text-white transition">🎈 Pre-Primary</a></li>
+                        <li><a href="primary.html" class="hover:text-white transition">📚 Primary (Gr 1-5)</a></li>
+                        <li><a href="secondary.html"
+                                class="text-brand-orange hover:text-orange-400 transition font-medium">🔬 Secondary (Gr
+                                6-10)</a></li>
+                        <li><a href="highersecondary.html" class="hover:text-white transition">🎓 Higher Secondary (Gr
+                                11-12)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-green">Contact Info</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-orange mt-0.5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span>Sarthana, Surat, Gujarat, India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>+91 99247 22214</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>jayambe.sarthana@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Mon-Sat: 8:00 AM - 4:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    © 2024 Jay Ambe Group of Schools. All rights reserved. |
+                    <br> Website by
+                    <a href="https://atlanciaworldwide.com" target="_blank"
+                        class="text-brand-orange hover:underline font-medium">
+                        Atlancia Worldwide
+                    </a>
+                </p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🔝 Back to Top Button -->
+    <button id="backToTop"
+        class="hidden fixed bottom-6 right-6 bg-brand-orange text-white w-12 h-12 rounded-full shadow-lg items-center justify-center text-xl hover:bg-orange-600 transition z-40"
+        aria-label="Back to top">
+        ↑
+    </button>
+
+    <!-- Main JavaScript -->
+    <script src="../assets/js/main.js"></script>
+
+    <!-- Page-Specific Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll animations
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                observer.observe(el);
+            });
+
+            // Animate skill bars on scroll
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const skillObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.style.width;
+                        entry.target.style.width = '0';
+                        setTimeout(() => {
+                            entry.target.style.width = width;
+                        }, 100);
+                        skillObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            skillBars.forEach(bar => skillObserver.observe(bar));
+        });
+    </script>
+    <script>
+        window.addEventListener("load", function () {
+            const loader = document.getElementById("loader");
+            loader.style.display = "none";
+        });
+    </script>
+</body>
+
+</html>
